@@ -1,6 +1,5 @@
-FROM node:22 as build_ui
+FROM oven/bun:1.5.0 as build_ui
 
-COPY --from=oven/bun:1.5.0 /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /filing-deadlines
 COPY package.json bun.lock ./
 COPY backend-shared/package.json backend-shared/

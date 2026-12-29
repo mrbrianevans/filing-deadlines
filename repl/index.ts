@@ -25,7 +25,7 @@ import { sendNotification } from './utils/sendNotification.js'
 
 if (process.argv.slice(1).includes('--help'))
   console.log(
-    'This is a custom repl for managing the database and queues. Try\n\n\t' + 'docker compose exec repl node index.js',
+    'This is a custom repl for managing the database and queues. Try\n\n\t' + 'docker compose exec repl bun index.ts',
   )
 
 const server = start({

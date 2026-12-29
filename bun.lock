@@ -22,7 +22,6 @@
         "@types/node": "^22.7.4",
         "@types/string-template": "^1.0.2",
         "@types/web-push": "^3.6.3",
-        "typescript": "^5.6.2",
       },
     },
     "client": {
@@ -65,7 +64,6 @@
       "version": "1.0.0",
       "devDependencies": {
         "@types/node": "^22.7.4",
-        "typescript": "^5.6.2",
       },
     },
     "repl": {
@@ -76,7 +74,6 @@
       },
       "devDependencies": {
         "@types/node": "^22.7.4",
-        "typescript": "^5.6.2",
       },
     },
     "server": {
@@ -98,7 +95,6 @@
       "devDependencies": {
         "@types/node": "^22.7.4",
         "@types/web-push": "^3.6.3",
-        "typescript": "~5.6.2",
       },
     },
     "worker": {
@@ -111,7 +107,6 @@
       "devDependencies": {
         "@types/node": "^22.7.4",
         "@types/split2": "^4.2.3",
-        "typescript": "^5.6.2",
       },
     },
   },

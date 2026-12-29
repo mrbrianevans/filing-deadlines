@@ -13,7 +13,7 @@ on: # rebuild any PRs and any branch changes
 jobs:
   server-component:
     runs-on: ubuntu-latest
-    container: node:22
+    container: oven/bun:1.5.0
     services:
       loki:
         #        todo: ideally, there would be some way of outputting all logs to the github action summary
@@ -38,10 +38,6 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.5.0
-      - name: Setup Node
-        uses: actions/setup-node@v3
-        with:
-          node-version: '22'
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
@@ -58,7 +54,7 @@ jobs:
         working-directory: repl
 
       - name: Startup fastify server
-        run: node index.js
+        run: bun index.ts
         working-directory: server
         env:
           REDIS_URL: redis://redis:6379
@@ -77,7 +73,7 @@ jobs:
           AUTH0_URL: 'https://dev-filingdeadlines.eu.auth0.com'
 
       - name: Startup worker
-        run: node index.js
+        run: bun index.ts
         working-directory: worker
         env:
           REDIS_URL: redis://redis:6379

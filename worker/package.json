@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "author": "Brian Evans",
   "type": "module",
-  "main": "index.js",
+  "main": "index.ts",
   "scripts": {
-    "build": "bun check -b && tsc --build",
+    "build": "bun check -b",
     "typecheck": "bun check -b",
-    "watch": "tsc --build --watch",
-    "start": "node index.js"
+    "watch": "bun --watch index.ts",
+    "start": "bun index.ts"
   },
   "dependencies": {
     "bullmq": "^1.91.1",
@@ -16,7 +16,6 @@
   },
   "devDependencies": {
     "@types/node": "^22.7.4",
-    "@types/split2": "^4.2.3",
-    "typescript": "^5.6.2"
+    "@types/split2": "^4.2.3"
   }
 }

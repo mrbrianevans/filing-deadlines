@@ -20,7 +20,7 @@ Redis in-memory database is used as the main datastore of the application, as we
 
 ### Server
 
-REST API written in NodeJS with Fastify, serving data endpoints to the frontend.
+REST API written in TypeScript, running on Bun with Fastify, serving data endpoints to the frontend.
 
 ### Worker
 
@@ -31,7 +31,7 @@ Background worker (with BullMQ), running jobs to load the database and keep it u
 Read-Evaluate-Print-Loop for administering the server side processes. Can interact with BullMQ jobs and Redis data.
 
 ```bash
-docker compose exec repl node index.js
+docker compose exec repl bun index.ts
 ```
 
 ## Code sharing
@@ -64,3 +64,5 @@ bun run typecheck # type check every workspace with bun check
 bun run format    # format the repository with bun fmt
 bun run lint      # lint JavaScript and TypeScript with bun lint
 ```
+
+Bun runs the TypeScript sources directly. Start a backend service with `bun run start` in `server/`, `worker/` or `repl/`.

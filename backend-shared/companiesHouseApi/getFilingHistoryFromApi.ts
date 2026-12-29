@@ -1,7 +1,7 @@
 import { callApi } from './callApi.js'
 import type { CompanyFilingHistoryResource } from '@companieshouse/api-sdk-node/dist/services/company-filing-history/index.js'
 
-export {
+export type {
   CompanyFilingHistoryResource,
   FilingHistoryItemResource,
 } from '@companieshouse/api-sdk-node/dist/services/company-filing-history/index.js'
