@@ -42,3 +42,10 @@ To update all the NPM packages in this repository, run this command in the root:
 ```
 bun update --recursive --latest
 ```
+
+## Tooling
+This repository uses [Bun](https://bun.com) 1.5. Run these commands from the root:
+```
+bun install       # install dependencies
+bun run typecheck # type check every workspace with bun check
+```

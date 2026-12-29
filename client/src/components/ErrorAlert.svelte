@@ -9,7 +9,7 @@
   import {navigate,} from "svelte-navigator";
   import AnchoredLink from "./AnchoredLink.svelte";
 
-  export let error: FetchError
+  export let error: Error & {statusCode?: number, code?: string|number}
 
   function getErrorJson(e){
     if(e instanceof FetchError) return e.toJSON()

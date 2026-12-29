@@ -9,5 +9,8 @@
     "worker",
     "repl"
   ],
+  "scripts": {
+    "typecheck": "bun run --filter '*' typecheck"
+  },
   "packageManager": "bun@1.5.0"
 }

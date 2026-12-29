@@ -14,7 +14,7 @@ import {sentenceCase} from "change-case";
 
     const startDate = new Date()
     startDate.setDate(startDate.getDate() - 7)
-    const counts = swr('/api/user/org/member/recent-filings/countByCategory?startDate='+startDate.toISOString().split('T')[0], readableSwrOptions)
+    const counts = swr<Record<string, number>>('/api/user/org/member/recent-filings/countByCategory?startDate='+startDate.toISOString().split('T')[0], readableSwrOptions)
     const dataStatus = swr('/api/user/org/member/recent-filings/completeData', readableSwrOptions)
     const {data, error, processing, refresh} = counts
     const {data: completeness} = dataStatus

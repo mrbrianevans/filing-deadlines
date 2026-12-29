@@ -5,7 +5,8 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "build": "tsc --build",
+    "build": "bun check -b && tsc --build",
+    "typecheck": "bun check -b",
     "watch": "tsc --build --watch",
     "start": "node index.js"
   },

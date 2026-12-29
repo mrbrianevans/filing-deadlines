@@ -3,7 +3,9 @@
     "module": "ES2022",
     "target": "ES2021",
     "sourceMap": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    "strict": false,
+    "types": ["node"],
     "strictNullChecks": true
   },
   "exclude": [

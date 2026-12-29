@@ -3,7 +3,7 @@
   import type {DashboardDataItem} from '../../../../fs-shared/DashboardData.js'
   import {Text, Tooltip, Anchor} from "@svelteuidev/core";
   import {ExternalLink} from "radix-icons-svelte";
-  export let row: DashboardDataItem
+  export let row: Pick<DashboardDataItem, 'company_number'>
   export const col: any = null
 export let getCompanyNumber = (v) => v.company_number
   $: companyNumber = getCompanyNumber(row)

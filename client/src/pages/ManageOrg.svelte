@@ -12,6 +12,7 @@ import {orgSubscription} from "../lib/stores/org.js";
 import Stat from "../components/Stat.svelte";
 import {sentenceCase} from "change-case";
 
+const formatSentenceCase = (d: string) => sentenceCase(d)
 let redirecting = false
 $: if($user?.orgPlan && $user?.owner) orgSubscription.refresh()
 const {processing:subscriptionLoading} = orgSubscription
@@ -25,13 +26,13 @@ const {processing:subscriptionLoading} = orgSubscription
               red={!$user.orgName}
         />
         <Stat label="Subscription status" data={$user.orgPlan} defaultValue="no subscription plan"
-              formatter={d=>sentenceCase(d)}
+              formatter={formatSentenceCase}
               description="The subscription plan of your organisation determines which features you can use."
               red={!$user.orgPlan}
         />
         {#if $user.orgPlan && $user.owner && $orgSubscription}
             <Stat label="Subscription status" data={$orgSubscription?.status}
-                  formatter={d=>sentenceCase(d)}
+                  formatter={formatSentenceCase}
                   description="The status of your organisations subscription."
                   red={$orgSubscription?.status !== 'active'} loading={$subscriptionLoading}
             />

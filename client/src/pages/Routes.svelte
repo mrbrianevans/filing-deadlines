@@ -5,7 +5,7 @@ import {Loader} from "@svelteuidev/core";
 import Home from "./Home.svelte";
 import {onMount} from "svelte";
 
-const location = useLocation()
+const location: ReturnType<typeof useLocation> & {pathname?: string} = useLocation()
 $: navigator.sendBeacon('/api/log/navigation', JSON.stringify($location));
 function visibilityHandler(){
   navigator.sendBeacon('/api/log/visibility', JSON.stringify({visibilityState:document.visibilityState}));

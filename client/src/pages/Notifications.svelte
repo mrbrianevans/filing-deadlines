@@ -37,6 +37,14 @@
       await notificationPreferences.setPreference(notificationName, !$notificationPreferences[notificationName])
     }
 
+  interface NotificationType {
+    label: string
+    testNotification?: () => Promise<void>
+    canBeEnabled: boolean
+    notificationName: string
+    notification?: {title: string, body: string, loading?: boolean}
+  }
+  let notificationTypes: NotificationType[]
   $: notificationTypes = [
     {label:"Web notifications of company filings", testNotification:testWebNotification, canBeEnabled: $features.webNotifications && permission === 'granted', notificationName: notificationNames.webFilings},
     {label:"Email notifications of company filings", canBeEnabled: false, notificationName: notificationNames.emailFilings},

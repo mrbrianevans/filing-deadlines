@@ -53,6 +53,10 @@ jobs:
         run: bun run build
         working-directory: worker
 
+      - name: Type check repl typescript
+        run: bun run typecheck
+        working-directory: repl
+
       - name: Startup fastify server
         run: node index.js
         working-directory: server

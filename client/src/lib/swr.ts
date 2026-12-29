@@ -1,4 +1,4 @@
-import type {SWROptions} from "@svelte-drama/swr/types.js";
+import type {SWROptions} from "@svelte-drama/swr/types";
 import {user} from "./stores/user.js";
 // import {refreshInterval, refreshOnFocus, refreshOnReconnect} from "@svelte-drama/swr/plugin";
 

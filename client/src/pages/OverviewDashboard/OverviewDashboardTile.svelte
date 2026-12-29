@@ -8,14 +8,14 @@
   import {createEventDispatcher} from "svelte";
 
     export let title: string
-    export let description: string
+    export let description: string = undefined
     export let linkUrl: string
     export let linkDisplay: string
     export let showRefresh = true
     export let footnotes: string[] = []
     export let loading = false
     export let wide = false, tall = false
-    export let config
+    export let config: {wide: boolean, tall: boolean} = undefined
     $: config = {wide, tall}
   const dispatch = createEventDispatcher()
       function refresh(){

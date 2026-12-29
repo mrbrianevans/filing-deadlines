@@ -19,8 +19,8 @@ const data = [
   {name: "Smith & Sons LTD", date: nextYearHalf},
   {name: "Green Gardens LTD", date: nextYear}
 ]
-function daysLeft(date: string){
-  return Math.round((new Date(date) - Date.now() ) / 86400_000)
+function daysLeft(date: string|Date){
+  return Math.round((new Date(date).getTime() - Date.now() ) / 86400_000)
 }
 function madeUpTo(deadline: Date){
   const madeDate = new Date(deadline.toISOString())

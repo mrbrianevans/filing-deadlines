@@ -3,7 +3,7 @@
   import type {DashboardDataItem} from '../../../../fs-shared/DashboardData.js'
   import { Badge} from "@svelteuidev/core";
   import {company_status} from '../../assets/constants.json'
-  export let row: DashboardDataItem
+  export let row: Pick<DashboardDataItem, 'company_status'>
   export const col: any = null
 
 </script>
