@@ -6,9 +6,9 @@ services:
       dockerfile: Frontend.Dockerfile
     restart: on-failure
     ports:
-      - "80:80"
-      - "443:443"
-      - "3002:3002"
+      - '80:80'
+      - '443:443'
+      - '3002:3002'
     volumes:
       - caddy_data:/data
       - caddy_config:/config
@@ -32,7 +32,7 @@ services:
     working_dir: /filing-deadlines/worker
     environment:
       REDIS_URL: redis://redis:6379
-      LOKI_URL: "http://loki:3100"
+      LOKI_URL: 'http://loki:3100'
       CH_STREAM_HOST: ${CH_STREAM_HOST:-stream.companieshouse.gov.uk}
     env_file:
       - .api.env
@@ -47,7 +47,7 @@ services:
     environment:
       REDIS_URL: redis://redis:6379
       PORT: 3000
-      LOKI_URL: "http://loki:3100"
+      LOKI_URL: 'http://loki:3100'
     env_file:
       - .api.env
       - .xero.env
@@ -60,33 +60,33 @@ services:
     depends_on:
       - redis
       - loki
-  "metrics":
+  'metrics':
     build:
       context: monitoring/prometheus
     logging:
       driver: local
-    "environment":
-      "CADDY_METRICS_URL": "http://caddy:2022"
-    "volumes":
-      - "prom_data:/prometheus"
-  "loki":
+    'environment':
+      'CADDY_METRICS_URL': 'http://caddy:2022'
+    'volumes':
+      - 'prom_data:/prometheus'
+  'loki':
     build:
       context: monitoring/loki
     logging:
       driver: local
-    "volumes":
-      - "loki_data:/loki"
-  "grafana":
+    'volumes':
+      - 'loki_data:/loki'
+  'grafana':
     build:
       context: monitoring/grafana
     logging:
       driver: local
-    "volumes":
-      - "grafana_data:/var/lib/grafana"
-      - "/var/log/grafana"
-    "environment":
-      LOKI_URL: "http://loki:3100"
-      METRICS_URL: "http://metrics:9090"
+    'volumes':
+      - 'grafana_data:/var/lib/grafana'
+      - '/var/log/grafana'
+    'environment':
+      LOKI_URL: 'http://loki:3100'
+      METRICS_URL: 'http://metrics:9090'
   repl:
     build:
       dockerfile: Backend.Dockerfile
@@ -94,9 +94,9 @@ services:
     working_dir: /filing-deadlines/repl
     depends_on:
       - redis
-    "environment":
+    'environment':
       REDIS_URL: redis://redis:6379
-      LOKI_URL: "http://loki:3100"
+      LOKI_URL: 'http://loki:3100'
 volumes:
   redisdata:
   caddy_data:

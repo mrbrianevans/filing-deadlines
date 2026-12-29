@@ -1,14 +1,13 @@
-import type { OAuth2Namespace } from '@fastify/oauth2';
-import type {IdTokenUser} from "../../backend-shared/jwtTokens.js";
-import type {CustomFastifyError} from "./CustomFastifyError.js";
-import type {Stripe} from "stripe";
-import type { SubscriptionPlans,Features } from "../../fs-shared/SubscriptionPlans.js";
-
+import type { OAuth2Namespace } from '@fastify/oauth2'
+import type { IdTokenUser } from '../../backend-shared/jwtTokens.js'
+import type { CustomFastifyError } from './CustomFastifyError.js'
+import type { Stripe } from 'stripe'
+import type { SubscriptionPlans, Features } from '../../fs-shared/SubscriptionPlans.js'
 
 declare module 'fastify' {
   interface FastifyInstance {
-    xeroOauth: OAuth2Namespace;
-    auth0: OAuth2Namespace;
+    xeroOauth: OAuth2Namespace
+    auth0: OAuth2Namespace
     stripe: Stripe
   }
 
@@ -27,14 +26,14 @@ declare module 'fastify' {
     orgPlan?: SubscriptionPlans
   }
 
-  interface FastifyRequest{
+  interface FastifyRequest {
     // this is only set on /user routes! is null elsewhere
     user: IdTokenUser
 
-    org: {name: string, features: Features}
+    org: { name: string; features: Features }
   }
 
-  interface FastifyReply{
+  interface FastifyReply {
     // send an error response
     sendError(error: CustomFastifyError): FastifyReply
     // send "wrong subscription plan" response

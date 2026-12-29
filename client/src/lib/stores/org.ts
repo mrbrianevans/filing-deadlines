@@ -8,26 +8,36 @@ Stores relating to organisation and access.
 
  */
 
+import { swr } from '@svelte-drama/swr'
+import { readableSwrOptions } from '../swr.js'
+import type { OrgMemberStatus } from '../../../../fs-shared/OrgMemberStatus.js'
 
-import {swr} from "@svelte-drama/swr";
-import {readableSwrOptions} from "../swr.js";
-import type {OrgMemberStatus} from '../../../../fs-shared/OrgMemberStatus.js'
-
-
-function createOrgMembersStore(){
+function createOrgMembersStore() {
   const key = '/api/user/org/member/members'
-  const { data: {subscribe}, error, refresh, update, processing } = swr<Record<string, OrgMemberStatus>|null>(key, readableSwrOptions)
+  const {
+    data: { subscribe },
+    error,
+    refresh,
+    update,
+    processing,
+  } = swr<Record<string, OrgMemberStatus> | null>(key, readableSwrOptions)
 
-  return {subscribe, processing, refresh}
+  return { subscribe, processing, refresh }
 }
 
 export const orgMembers = createOrgMembersStore()
 
-function createOrgSubscriptionStore(){
+function createOrgSubscriptionStore() {
   const key = '/api/user/org/member/owner/subscription'
-  const { data: {subscribe}, error, refresh, update, processing } = swr(key, readableSwrOptions)
+  const {
+    data: { subscribe },
+    error,
+    refresh,
+    update,
+    processing,
+  } = swr(key, readableSwrOptions)
 
-  return {subscribe, processing, refresh}
+  return { subscribe, processing, refresh }
 }
 
 export const orgSubscription = createOrgSubscriptionStore()

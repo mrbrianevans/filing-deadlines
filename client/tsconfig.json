@@ -13,13 +13,13 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "verbatimModuleSyntax": false,
-    "lib": [
-      "WebWorker", "ESNext", "DOM"
-    ]
+    "lib": ["WebWorker", "ESNext", "DOM"]
   },
   "include": ["src/**/*.d.ts", "src/**/*.ts", "src/**/*.js", "src/**/*.svelte"],
-  "references": [{ "path": "./tsconfig.node.json" }, {
-    "path": "../fs-shared"
-  }
+  "references": [
+    { "path": "./tsconfig.node.json" },
+    {
+      "path": "../fs-shared"
+    }
   ]
 }

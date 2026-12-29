@@ -1,0 +1,11 @@
+[fmt]
+printWidth = 120
+semi = false
+singleQuote = true
+# Generated data and the mdsvex pages, whose Markdown is rendered in the app
+ignorePatterns = [
+  "backend-shared/companiesHouseApi/filingDescriptions.json",
+  "monitoring/grafana/dashboards/",
+  "client/src/assets/*.json",
+  "client/src/pages/content/*.md",
+]

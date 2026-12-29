@@ -12,12 +12,8 @@
     "resolveJsonModule": true,
     "esModuleInterop": true
   },
-  "exclude": [
-    "node_modules"
-  ],
-  "include": [
-    "**/*.ts", "companiesHouseApi/filingDescriptions.json"
-  ],
+  "exclude": ["node_modules"],
+  "include": ["**/*.ts", "companiesHouseApi/filingDescriptions.json"],
   "references": [
     {
       "path": "../fs-shared"

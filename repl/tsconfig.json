@@ -8,15 +8,14 @@
     "types": ["node"],
     "strictNullChecks": true
   },
-  "exclude": [
-    "node_modules"
-  ],
-  "include": [
-    "**/*.ts"
-  ],
-  "references": [{
-    "path": "../backend-shared"
-  },{
-    "path": "../fs-shared"
-  }]
+  "exclude": ["node_modules"],
+  "include": ["**/*.ts"],
+  "references": [
+    {
+      "path": "../backend-shared"
+    },
+    {
+      "path": "../fs-shared"
+    }
+  ]
 }

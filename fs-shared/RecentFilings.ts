@@ -1,14 +1,12 @@
-
-
 export interface RecentFilingsItem {
-  filingDate: string,
-  companyNumber: string,
+  filingDate: string
+  companyNumber: string
   transactionId: string
-  companyName: string,
+  companyName: string
   // the formatted description with \*\*these\*\* to mark bold text.
-  description: string,
+  description: string
   // eg address, confirmation-statement, accounts
-  filingType: string,
+  filingType: string
   // this is like created, changed, appointments, terminations etc
   subcategory?: string
 }

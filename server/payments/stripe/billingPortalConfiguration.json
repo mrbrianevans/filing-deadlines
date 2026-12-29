@@ -5,9 +5,7 @@
   "default_return_url": "https://filingdeadlines.co.uk/secure/manage-organisation?source=stripe_after_manage",
   "features": {
     "customer_update": {
-      "allowed_updates": [
-        "address"
-      ],
+      "allowed_updates": ["address"],
       "enabled": true
     },
     "invoice_history": {
@@ -19,14 +17,7 @@
     "subscription_cancel": {
       "cancellation_reason": {
         "enabled": true,
-        "options": [
-          "too_expensive",
-          "other",
-          "missing_features",
-          "low_quality",
-          "too_complex",
-          "switched_service"
-        ]
+        "options": ["too_expensive", "other", "missing_features", "low_quality", "too_complex", "switched_service"]
       },
       "enabled": true,
       "mode": "immediately",
@@ -36,10 +27,7 @@
       "enabled": false
     },
     "subscription_update": {
-      "default_allowed_updates": [
-        "price",
-        "promotion_code"
-      ],
+      "default_allowed_updates": ["price", "promotion_code"],
       "enabled": true,
       "proration_behavior": "create_prorations"
     }

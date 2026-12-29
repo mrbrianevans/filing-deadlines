@@ -1,0 +1,16 @@
+name: 'Code quality'
+on: # rebuild any PRs and any branch changes
+  pull_request:
+  push:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - name: Check formatting
+        run: bun fmt --check

@@ -34,10 +34,9 @@ jobs:
           push: true
           tags: registry.digitalocean.com/fdcr/filing-deadlines/backend:latest
           file: Backend.Dockerfile
-      - name: "Print summary"
+      - name: 'Print summary'
         run: |
           echo "# Docker build and push summary" >> $GITHUB_STEP_SUMMARY
           echo "Image ID: ${{ steps.docker-build.outputs.imageid }}"  >> $GITHUB_STEP_SUMMARY
           echo "Digest: ${{ steps.docker-build.outputs.digest }}"  >> $GITHUB_STEP_SUMMARY
           echo "Metadata: ${{ toJSON(fromJSON(steps.docker-build.outputs.metadata)) }}"  >> $GITHUB_STEP_SUMMARY
-

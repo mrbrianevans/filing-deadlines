@@ -5,9 +5,9 @@ services:
     image: registry.digitalocean.com/fdcr/filing-deadlines/frontend:latest
     restart: on-failure
     ports:
-      - "80:80"
-      - "443:443"
-      - "3002:3002"
+      - '80:80'
+      - '443:443'
+      - '3002:3002'
     volumes:
       - caddy_data:/data
       - caddy_config:/config
@@ -28,7 +28,7 @@ services:
     working_dir: /filing-deadlines/worker
     environment:
       REDIS_URL: redis://redis:6379
-      LOKI_URL: "http://loki:3100"
+      LOKI_URL: 'http://loki:3100'
     env_file:
       - .api.env
     logging:
@@ -41,7 +41,7 @@ services:
     environment:
       REDIS_URL: redis://redis:6379
       PORT: 3000
-      LOKI_URL: "http://loki:3100"
+      LOKI_URL: 'http://loki:3100'
     env_file:
       - .api.env
       - .xero.env
@@ -53,39 +53,39 @@ services:
       driver: local
     depends_on:
       - redis
-  "metrics":
+  'metrics':
     image: registry.digitalocean.com/fdcr/filing-deadlines/metrics:latest
     logging:
       driver: local
-    "environment":
-      "CADDY_METRICS_URL": "http://caddy:2022"
-    "volumes":
-      - "prom_data:/prometheus"
-  "loki":
+    'environment':
+      'CADDY_METRICS_URL': 'http://caddy:2022'
+    'volumes':
+      - 'prom_data:/prometheus'
+  'loki':
     image: registry.digitalocean.com/fdcr/filing-deadlines/loki:latest
     logging:
       driver: local
-    "volumes":
-      - "loki_data:/loki"
-  "grafana":
+    'volumes':
+      - 'loki_data:/loki'
+  'grafana':
     image: registry.digitalocean.com/fdcr/filing-deadlines/grafana:latest
     logging:
       driver: local
-    "volumes":
-      - "grafana_data:/var/lib/grafana"
-      - "/var/log/grafana"
-    "environment":
-      LOKI_URL: "http://loki:3100"
-      METRICS_URL: "http://metrics:9090"
+    'volumes':
+      - 'grafana_data:/var/lib/grafana'
+      - '/var/log/grafana'
+    'environment':
+      LOKI_URL: 'http://loki:3100'
+      METRICS_URL: 'http://metrics:9090'
   repl:
     image: registry.digitalocean.com/fdcr/filing-deadlines/backend:latest
     command: tail -f /dev/null
     working_dir: /filing-deadlines/repl
     depends_on:
       - redis
-    "environment":
+    'environment':
       REDIS_URL: redis://redis:6379
-      LOKI_URL: "http://loki:3100"
+      LOKI_URL: 'http://loki:3100'
 
 volumes:
   redisdata:

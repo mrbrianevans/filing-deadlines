@@ -9,10 +9,6 @@
     "strictNullChecks": true,
     "composite": true
   },
-  "exclude": [
-    "node_modules"
-  ],
-  "include": [
-    "**/*.ts"
-  ]
+  "exclude": ["node_modules"],
+  "include": ["**/*.ts"]
 }

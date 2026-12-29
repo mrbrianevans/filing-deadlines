@@ -3,4 +3,3 @@ declare module '@fastify/oauth2' {
     id_token: string
   }
 }
-

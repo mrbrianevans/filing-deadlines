@@ -10,7 +10,9 @@
     "repl"
   ],
   "scripts": {
-    "typecheck": "bun run --filter '*' typecheck"
+    "typecheck": "bun run --filter '*' typecheck",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check"
   },
   "packageManager": "bun@1.5.0"
 }
