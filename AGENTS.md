@@ -10,7 +10,7 @@ On boot, `start` brings up Redis, Loki, the API on port 3000, a proxy from port 
 
 - Open http://localhost:5173. The dev Auth0 application allows the callback `http://localhost:5173/api/sign-in/auth0/callback`. `http://127.0.0.1:5173` is rejected as a callback mismatch.
 - The home-page control is **Sign in with email**. It requests `/api/sign-in/auth0`.
-- Dependencies are already installed by the environment build. The API command is `node index.js` in `server/`. Vite is `pnpm exec vite --host 0.0.0.0 --port 5173` in `client/`.
+- Dependencies are already installed by the environment build. The API command is `node index.js` in `server/`. Vite is `bun x vite --host 0.0.0.0 --port 5173` in `client/`.
 - API logs go to Loki, so a quiet terminal does not mean the process is healthy. Readiness is `GET /api/health/serverAlive`.
 - A failed boot sets `/tmp/cursor/start-user/start-user.status` to `1`. Read `/tmp/cursor/start-user/start-user.log` and `/tmp/filing-deadlines/server.log`.
 - `AUTH0_URL` must be an `https://` origin. `@fastify/oauth2` exits on startup when the value is only a hostname. The boot script prefixes `https://` when the scheme is missing.

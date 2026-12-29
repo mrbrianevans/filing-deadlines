@@ -1,33 +1,42 @@
 FROM node:22 AS builder
 
-RUN corepack enable && corepack prepare pnpm@9.12.0 --activate && pnpm store path
+COPY --from=oven/bun:1.5.0 /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /filing-deadlines
-COPY pnpm-*.yaml ./
-RUN pnpm fetch
-
-COPY .dockerignore .dockerignore
+COPY package.json bun.lock ./
+COPY backend-shared/package.json backend-shared/
+COPY client/package.json client/
+COPY fs-shared/package.json fs-shared/
+COPY server/package.json server/
+COPY worker/package.json worker/
+COPY repl/package.json repl/
+RUN bun install --frozen-lockfile --filter '!client'
 
 COPY backend-shared backend-shared
 COPY fs-shared fs-shared
 COPY server server
 COPY worker worker
 COPY repl repl
-RUN pnpm install --offline --frozen-lockfile --reporter=append-only
 
 
 WORKDIR /filing-deadlines/worker
-RUN pnpm run build
+RUN bun run build
 WORKDIR /filing-deadlines/repl
-RUN pnpm run build
+RUN bun run build
 WORKDIR /filing-deadlines/server
-RUN pnpm run build
+RUN bun run build
 
 FROM node:22-alpine
 
-RUN corepack enable && corepack prepare pnpm@9.12.0 --activate && pnpm store path
+COPY --from=oven/bun:1.5.0-alpine /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /filing-deadlines
-COPY pnpm-*.yaml ./
-RUN pnpm fetch --prod
+COPY package.json bun.lock ./
+COPY backend-shared/package.json backend-shared/
+COPY client/package.json client/
+COPY fs-shared/package.json fs-shared/
+COPY server/package.json server/
+COPY worker/package.json worker/
+COPY repl/package.json repl/
+RUN bun install --frozen-lockfile --production --filter '!client' && rm /usr/local/bin/bun
 
 # only needs to copy the javascript files, but because there is no build dir, it copies everything.
 COPY --from=builder /filing-deadlines/backend-shared backend-shared
@@ -35,7 +44,6 @@ COPY --from=builder /filing-deadlines/fs-shared fs-shared
 COPY --from=builder /filing-deadlines/server server
 COPY --from=builder /filing-deadlines/worker worker
 COPY --from=builder /filing-deadlines/repl repl
-RUN pnpm install --offline --frozen-lockfile --reporter=append-only --prod
 
 # by default, it starts up a fastify server, but really this should be overriden
 CMD ["node", "index.js"]

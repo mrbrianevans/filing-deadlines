@@ -12,20 +12,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v3
-      - uses: pnpm/action-setup@v4.0.0
+      - uses: oven-sh/setup-bun@v2
         with:
-          version: 9.12.0
+          bun-version: 1.5.0
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
           node-version: "22"
-          cache: pnpm
-          cache-dependency-path: 'pnpm-lock.yaml'
       - name: Install dependencies
-        run: pnpm install
+        run: bun install --frozen-lockfile
       - run: echo "~~~" >> $GITHUB_STEP_SUMMARY
       - name: Build client with Vite
-        run: pnpm run build >> $GITHUB_STEP_SUMMARY
+        run: bun run build >> $GITHUB_STEP_SUMMARY
         working-directory: client
         env:
           NO_COLOR: 1

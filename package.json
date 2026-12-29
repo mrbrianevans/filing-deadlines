@@ -1,0 +1,13 @@
+{
+  "name": "filing-deadlines",
+  "private": true,
+  "workspaces": [
+    "backend-shared",
+    "client",
+    "fs-shared",
+    "server",
+    "worker",
+    "repl"
+  ],
+  "packageManager": "bun@1.5.0"
+}

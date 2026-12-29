@@ -1,19 +1,22 @@
 FROM node:22 as build_ui
 
-RUN corepack enable && corepack prepare pnpm@9.12.0 --activate && pnpm store path
+COPY --from=oven/bun:1.5.0 /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /filing-deadlines
-COPY pnpm-*.yaml ./
-RUN pnpm fetch
-
-COPY .dockerignore .dockerignore
+COPY package.json bun.lock ./
+COPY backend-shared/package.json backend-shared/
+COPY client/package.json client/
+COPY fs-shared/package.json fs-shared/
+COPY server/package.json server/
+COPY worker/package.json worker/
+COPY repl/package.json repl/
+RUN bun install --frozen-lockfile --filter client
 
 COPY fs-shared fs-shared
 COPY client client
-RUN pnpm install --offline --frozen-lockfile --reporter=append-only
 
 WORKDIR /filing-deadlines/client
 
-RUN pnpm build
+RUN bun run build
 
 
 FROM caddy
