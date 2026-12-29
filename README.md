@@ -66,3 +66,12 @@ bun run lint      # lint JavaScript and TypeScript with bun lint
 ```
 
 Bun runs the TypeScript sources directly. Start a backend service with `bun run start` in `server/`, `worker/` or `repl/`.
+
+### Experimental ahead-of-time compilation
+
+The server can optionally be compiled ahead of time with `bun compile`. The default images still run the server with `bun index.ts`.
+
+```
+sh server/compile-aot.sh server/dist/server
+docker build -f ServerAot.Dockerfile -t filing-deadlines-server-aot .
+```
