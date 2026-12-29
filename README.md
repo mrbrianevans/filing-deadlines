@@ -62,4 +62,5 @@ This repository uses [Bun](https://bun.com) 1.5. Run these commands from the roo
 bun install       # install dependencies
 bun run typecheck # type check every workspace with bun check
 bun run format    # format the repository with bun fmt
+bun run lint      # lint JavaScript and TypeScript with bun lint
 ```

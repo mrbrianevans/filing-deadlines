@@ -14,3 +14,5 @@ jobs:
           bun-version: 1.5.0
       - name: Check formatting
         run: bun fmt --check
+      - name: Lint
+        run: bun lint

@@ -54,7 +54,7 @@ interface DecoratedFastifyInstance extends FastifyInstance {
 }
 
 const NotificationsPlugin: FastifyPluginAsync = async (fastify: DecoratedFastifyInstance, opts) => {
-  setupVapidKeys: {
+  {
     // check for VAPID keys in Redis, generate if not exists
     const publicExists = await fastify.redis.exists(`notifications:vapidKeys:public`)
     const privateExists = await fastify.redis.exists(`notifications:vapidKeys:private`)

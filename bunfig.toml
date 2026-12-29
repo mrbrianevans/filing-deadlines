@@ -9,3 +9,10 @@ ignorePatterns = [
   "client/src/assets/*.json",
   "client/src/pages/content/*.md",
 ]
+
+[lint.rules]
+# Fastify plugins and route handlers conventionally name their opts and reply parameters
+"@typescript-eslint/no-unused-vars" = ["warn", { argsIgnorePattern = "^(_|opts$|reply$)", caughtErrors = "none" }]
+"@typescript-eslint/ban-ts-comment" = ["warn", { ts-ignore = false }]
+# The email regular expressions intentionally match control characters
+"no-control-regex" = "off"
