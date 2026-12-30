@@ -15,7 +15,7 @@ export async function exportRecentFilingsXlsx(recentFilings: RecentFilings, spli
     Name: f.companyName,
     'Filing type': sentenceCase(f.filingType),
     'Filing date': {
-      v: Temporal.PlainDate.from(f.filingDate).since({ day: 30, month: 12, year: 1899 }).total('days'),
+      v: Temporal.PlainDate.from(f.filingDate).since({ day: 30, month: 12, year: 1899 }).total({ unit: 'days' }),
       t: 'n',
       z: 'dd/mm/yyyy',
     },
