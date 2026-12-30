@@ -1,10 +1,12 @@
 # Caddy
-Caddy is used to handle inbound network traffic. 
+
+Caddy is used to handle inbound network traffic.
 It reverse-proxies the backend server, and also acts as a static file server for frontend assets.
 
 ## Changing config in production
-Usually, changes are made to the Caddyfile in development and tested before going to production, 
-but in the event of a bug slipping through, this is how you can alter the config in production 
+
+Usually, changes are made to the Caddyfile in development and tested before going to production,
+but in the event of a bug slipping through, this is how you can alter the config in production
 without rebuilding the Docker image.
 
 Caddyfile is stored at `/etc/caddy/Caddyfile`.

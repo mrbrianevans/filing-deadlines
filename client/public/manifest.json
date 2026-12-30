@@ -8,13 +8,7 @@
   "theme_color": "#228be6",
   "description": "Web application for managing upcoming filing deadlines for annual accounts. Just enter your client list and the deadlines are automatically fetched from Companies House.",
   "orientation": "landscape-primary",
-  "categories": [
-    "filing deadlines",
-    "companies house",
-    "annual accounts",
-    "accounting practice software",
-    "dashboard"
-  ],
+  "categories": ["filing deadlines", "companies house", "annual accounts", "accounting practice software", "dashboard"],
   "icons": [
     {
       "src": "icon/icon500.svg",

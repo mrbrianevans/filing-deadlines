@@ -1,0 +1,19 @@
+{
+  "name": "filing-deadlines",
+  "private": true,
+  "workspaces": [
+    "backend-shared",
+    "client",
+    "fs-shared",
+    "server",
+    "worker",
+    "repl"
+  ],
+  "scripts": {
+    "typecheck": "bun run --filter '*' typecheck",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
+    "lint": "bun lint"
+  },
+  "packageManager": "bun@1.5.0"
+}

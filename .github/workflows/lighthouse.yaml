@@ -10,18 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - uses: pnpm/action-setup@v4.0.0
+      - uses: oven-sh/setup-bun@v2
         with:
-          version: 9.12.0
-      - uses: actions/setup-node@v3
-        with:
-          node-version: "22"
-          cache: pnpm
-          cache-dependency-path: 'pnpm-lock.yaml'
+          bun-version: 1.5.0
       - name: Install dependencies
-        run: pnpm install
+        run: bun install --frozen-lockfile
       - name: Build client with Vite
-        run: pnpm run build
+        run: bun run build
         working-directory: client
       - id: lighthouse-step
         name: Run Lighthouse against built client

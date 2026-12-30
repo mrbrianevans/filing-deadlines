@@ -1,13 +1,11 @@
 <script lang="ts">
+  import { Link } from 'svelte-navigator'
 
-    import {Link} from "svelte-navigator";
-
-    export let href, condition
-
+  export let href, condition
 </script>
 
 {#if condition}
-    <Link to={href}><slot/></Link>
+  <Link to={href}><slot /></Link>
 {:else}
-    <slot/>
+  <slot />
 {/if}

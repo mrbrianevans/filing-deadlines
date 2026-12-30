@@ -1,21 +1,17 @@
 <script lang="ts">
-
 </script>
 
 <div class="group">
-    <slot/>
+  <slot />
 </div>
 
-
 <style>
-
-.group{
+  .group {
     display: flex;
     gap: 1rem;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: stretch;
     justify-content: stretch;
-}
-
+  }
 </style>

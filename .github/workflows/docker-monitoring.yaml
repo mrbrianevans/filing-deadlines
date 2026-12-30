@@ -46,7 +46,7 @@ jobs:
           tags: registry.digitalocean.com/fdcr/filing-deadlines/loki:latest
           context: monitoring/loki
 
-      - name: "Print summaries"
+      - name: 'Print summaries'
         run: |
           echo "# Docker build and push summaries" >> $GITHUB_STEP_SUMMARY
           echo "## Metrics" >> $GITHUB_STEP_SUMMARY
@@ -61,4 +61,3 @@ jobs:
           echo "Image ID: ${{ steps.docker-build-loki.outputs.imageid }}"  >> $GITHUB_STEP_SUMMARY
           echo "Digest: ${{ steps.docker-build-loki.outputs.digest }}"  >> $GITHUB_STEP_SUMMARY
           echo "Metadata: ${{ toJSON(fromJSON(steps.docker-build-loki.outputs.metadata)) }}"  >> $GITHUB_STEP_SUMMARY
-

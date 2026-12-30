@@ -2,20 +2,17 @@
   "compilerOptions": {
     "module": "esnext",
     "target": "ES2021",
-    "sourceMap": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    "strict": false,
+    "types": ["node"],
     "strictNullChecks": true,
     "composite": true,
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
     "esModuleInterop": true
   },
-  "exclude": [
-    "node_modules"
-  ],
-  "include": [
-    "**/*.ts", "companiesHouseApi/filingDescriptions.json"
-  ],
+  "exclude": ["node_modules"],
+  "include": ["**/*.ts", "companiesHouseApi/filingDescriptions.json"],
   "references": [
     {
       "path": "../fs-shared"

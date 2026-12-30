@@ -2,20 +2,17 @@
   "compilerOptions": {
     "module": "esnext",
     "target": "ES2021",
-    "sourceMap": true,
-    "moduleResolution": "node",
+    "noEmit": true,
+    "moduleResolution": "bundler",
+    "strict": false,
+    "types": ["node"],
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "strictNullChecks": true,
-    "skipLibCheck": true, // to fix fastify session errors
+    "skipLibCheck": true // to fix fastify session errors
   },
-  "exclude": [
-    "node_modules"
-  ],
-  "include": [
-    "**/*.ts",
-    "types/*.d.ts"
-  ],
+  "exclude": ["node_modules"],
+  "include": ["**/*.ts", "types/*.d.ts"],
   "references": [
     {
       "path": "../fs-shared"

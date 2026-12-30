@@ -14,7 +14,6 @@ common:
     kvstore:
       store: inmemory
 
-
 schema_config:
   configs:
     - from: 2020-10-24
@@ -28,7 +27,7 @@ schema_config:
 query_range:
   split_queries_by_interval: 0
   parallelise_shardable_queries: false
-  
+
 frontend:
   max_outstanding_per_tenant: 2048
 

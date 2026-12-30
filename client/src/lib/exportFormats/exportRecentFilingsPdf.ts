@@ -1,11 +1,15 @@
-import type {CellConfig} from 'jspdf'
-import type {RecentFilings, RecentFilingsItem} from "../../../../fs-shared/RecentFilings.js";
+import type { CellConfig } from 'jspdf'
+import type { RecentFilings, RecentFilingsItem } from '../../../../fs-shared/RecentFilings.js'
 import Inter from '../../assets/fonts/inter/static/Inter-Regular.ttf?raw'
-import { user } from '../stores/user.js';
-import {sentenceCase} from "change-case";
+import { user } from '../stores/user.js'
+import { sentenceCase } from 'change-case'
 
-export async function exportRecentFilingsPdf(recentFilings: RecentFilings, startDate: string, endDate: string, requestedBy: string){
-
+export async function exportRecentFilingsPdf(
+  recentFilings: RecentFilings,
+  startDate: string,
+  endDate: string,
+  requestedBy: string,
+) {
   // requires node polyfills in the browser to use pdfjs
   // {
   //   const pdfjs = await import('pdfjs')
@@ -20,10 +24,10 @@ export async function exportRecentFilingsPdf(recentFilings: RecentFilings, start
 
   {
     // generates a pdf with a new page for each group of recent filings (eg filing type) and a table for the filings.
-    const {jsPDF} = await import('jspdf')
-    const Temporal = await import('@js-temporal/polyfill').then(m=>m.Temporal)
-    const doc = new jsPDF({orientation:'landscape'})
-    doc.setDocumentProperties({author: 'Filing deadlines'})
+    const { jsPDF } = await import('jspdf')
+    const Temporal = await import('@js-temporal/polyfill').then((m) => m.Temporal)
+    const doc = new jsPDF({ orientation: 'landscape' })
+    doc.setDocumentProperties({ author: 'Filing deadlines' })
     // doc.addFileToVFS("Inter-Regular.ttf", Inter);
     // doc.addFont("Inter-Regular.ttf", "Inter", "normal");
     // doc.setFont("Inter");
@@ -34,19 +38,21 @@ export async function exportRecentFilingsPdf(recentFilings: RecentFilings, start
     doc.text(dateRange, 10, 20)
 
     const columns: CellConfig[] = [
-      {name: 'companyNumber', prompt: 'Company number', align: 'left', padding: 3, width: 40},
-      {name: 'companyName', prompt: 'Name', align: 'left', padding: 3, width: 80},
-      {name: 'filingDate', prompt: 'Date', align: 'left', padding: 3, width: 40},
-      {name: 'description', prompt: 'Filing description', align: 'left', padding: 3, width: 190}
+      { name: 'companyNumber', prompt: 'Company number', align: 'left', padding: 3, width: 40 },
+      { name: 'companyName', prompt: 'Name', align: 'left', padding: 3, width: 80 },
+      { name: 'filingDate', prompt: 'Date', align: 'left', padding: 3, width: 40 },
+      { name: 'description', prompt: 'Filing description', align: 'left', padding: 3, width: 190 },
     ]
     let offset = 30
-    const groups =  [...new Set(recentFilings.map(f=>f.filingType))]
-    for(const group of groups){
+    const groups = [...new Set(recentFilings.map((f) => f.filingType))]
+    for (const group of groups) {
       doc.setFontSize(16)
       doc.text(sentenceCase(group), 10, offset, {})
       doc.setFontSize(12)
-      const rows = recentFilings.filter(f=>f.filingType===group).map(({subcategory, description, ...f})=>({...f, description: description.replaceAll(/\*\*/g, '')}))
-      doc.table(10, offset+3, rows, columns, {autoSize: false})
+      const rows = recentFilings
+        .filter((f) => f.filingType === group)
+        .map(({ subcategory, description, ...f }) => ({ ...f, description: description.replaceAll(/\*\*/g, '') }))
+      doc.table(10, offset + 3, rows, columns, { autoSize: false })
       offset = 10
       doc.addPage()
     }

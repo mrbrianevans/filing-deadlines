@@ -4,10 +4,10 @@
  * @example [1,1,1,2] => { 1: 3, 2: 1 }
  * @returns an object of { value: count }
  */
-export function countOccurrances<T extends string|number>(values: T[]): Record<T, number>{
+export function countOccurrances<T extends string | number>(values: T[]): Record<T, number> {
   const counts = <Record<T, number>>{}
   for (const value of values) {
-    if(value in counts) counts[value]++
+    if (value in counts) counts[value]++
     else counts[value] = 1
   }
   return counts

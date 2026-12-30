@@ -2,15 +2,12 @@
   "compilerOptions": {
     "module": "ES2022",
     "target": "ES2021",
-    "sourceMap": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    "strict": false,
+    "types": ["node"],
     "strictNullChecks": true,
     "composite": true
   },
-  "exclude": [
-    "node_modules"
-  ],
-  "include": [
-    "**/*.ts"
-  ]
+  "exclude": ["node_modules"],
+  "include": ["**/*.ts"]
 }
