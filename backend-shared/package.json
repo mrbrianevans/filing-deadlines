@@ -15,7 +15,7 @@
     "pino": "^10.4.0",
     "pino-loki": "^3.0.0",
     "string-template": "^1.0.0",
-    "web-push": "^3.6.7"
+    "web-push": "^4.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

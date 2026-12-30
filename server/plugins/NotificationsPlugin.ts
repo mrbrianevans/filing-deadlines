@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyPluginAsync, FastifySchema } from 'fastify'
 import type { PushSubscription } from 'web-push'
-import webPush from 'web-push'
+import * as webPush from 'web-push'
 import { notificationNames } from '../../fs-shared/Notifications.js'
 import { sendWebNotification, WebNotification } from '../../backend-shared/notifications/sendWebNotification.js'
 import { formatFilingNotification } from '../../backend-shared/notifications/formatFilingNotification.js'
