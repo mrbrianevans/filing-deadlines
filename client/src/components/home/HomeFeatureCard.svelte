@@ -6,7 +6,7 @@ Can optionally display children inside card.
   import { Paper, Text, Title } from '@svelteuidev/core'
   import AnchoredLink from '../AnchoredLink.svelte'
   import { user } from '../../lib/stores/user.js'
-  import { paramCase } from 'change-case'
+  import { kebabCase } from 'change-case'
   import { navigate } from 'svelte-navigator'
 
   import { io } from '@svelteuidev/composables'
@@ -18,11 +18,11 @@ Can optionally display children inside card.
     linkLabel = 'View your dashboard'
   let headerElement
   function handleScroll({ detail }) {
-    if (detail.inView) navigate('#' + paramCase(title), { replace: true })
+    if (detail.inView) navigate('#' + kebabCase(title), { replace: true })
   }
 </script>
 
-<Paper override={{ breakInside: 'avoid' }} id={paramCase(title)}>
+<Paper override={{ breakInside: 'avoid' }} id={kebabCase(title)}>
   <div class="two-column" use:io={{ threshold: 1, unobserveOnEnter: false }} on:change={handleScroll}>
     <div class="padded">
       <h2 class="feature-title" bind:this={headerElement}>{title}</h2>
