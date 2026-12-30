@@ -8,7 +8,7 @@
   import { confirmationStatements } from '../lib/stores/confirmationStatements.js'
   import { ActionIcon, Alert, Anchor, Group, Loader, Text, Tooltip } from '@svelteuidev/core'
   import { InfoCircled, Reload } from 'radix-icons-svelte'
-  import type { TableColumns } from 'svelte-table/src/types.js'
+  import type { TableColumns } from 'svelte-table'
   import { Link } from 'svelte-navigator'
   import CompanyName from '../components/dashboard/CompanyName.svelte'
   import CompanyStatus from '../components/dashboard/CompanyStatus.svelte'

@@ -19,7 +19,7 @@
   import { Reload } from 'radix-icons-svelte'
   import ErrorAlert from '../components/ErrorAlert.svelte'
   import type { RecentFilings, RecentFilingsItem } from '../../../fs-shared/RecentFilings.js'
-  import type { TableColumns } from 'svelte-table/src/types.js'
+  import type { TableColumns } from 'svelte-table'
   import AsyncDate from '../components/AsyncDate.svelte'
   import LinkToViewDocument from '../components/recentFilings/LinkToViewDocument.svelte'
   import FilingDescription from '../components/recentFilings/FilingDescription.svelte'

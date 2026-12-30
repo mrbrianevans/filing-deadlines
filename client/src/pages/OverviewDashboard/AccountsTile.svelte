@@ -3,7 +3,7 @@
   import type { DashboardData, DashboardDataItem } from '../../../../fs-shared/DashboardData.js'
   import { getDaysLeftDuration, getDaysLeft, getLastDayOfMonth, months } from '../../../../fs-shared/dates.js'
   import { onMount } from 'svelte'
-  import type { TableColumns } from 'svelte-table/src/types.js'
+  import type { TableColumns } from 'svelte-table'
   import CompanyName from '../../components/dashboard/CompanyName.svelte'
   import { Loader, Text, Title } from '@svelteuidev/core'
   import AnchoredLink from '../../components/AnchoredLink.svelte'
