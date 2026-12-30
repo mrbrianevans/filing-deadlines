@@ -16,16 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     services:
       loki:
-        # grafana/loki:latest no longer ships wget; the image health command is `loki -health`.
+        # grafana/loki:latest has no shell, so Docker --health-cmd cannot run.
+        # Readiness is checked from the runner with curl against /ready.
         image: grafana/loki:latest
         ports:
           - 3100:3100
-        options: >-
-          --health-cmd "/usr/bin/loki -health"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 12
-          --health-start-period 20s
       redis:
         image: redis/redis-stack-server:latest
         ports:
@@ -55,6 +50,18 @@ jobs:
       - name: Type check repl typescript
         run: bun run typecheck
         working-directory: repl
+
+      - name: Wait for Loki
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3100/ready >/dev/null; then
+              echo "Loki is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Loki did not become ready"
+          exit 1
 
       - name: Startup fastify server
         working-directory: server
