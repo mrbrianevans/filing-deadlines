@@ -197,7 +197,12 @@ export async function* streamEventsContinuously<EventType extends { event: { tim
       if (signal1?.aborted) break
       const wait = retry ? 180 : 600 // longer wait for auth issues
       logger.info(`Will restart in ${wait} seconds from last timepoint`)
-      await setTimeout(wait * 1_000) // wait before reconnecting
+      try {
+        await setTimeout(wait * 1_000, undefined, signal1 ? { signal: signal1 } : undefined) // wait before reconnecting
+      } catch (e) {
+        if (signal1?.aborted) break
+        throw e
+      }
     }
   } catch (e) {
     // this shouldn't ever be called! It indicates that the worker is NOT listening to events, and won't restart automatically.

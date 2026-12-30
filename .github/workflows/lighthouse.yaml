@@ -5,11 +5,13 @@ on: # rebuild any PRs and any branch changes
     paths:
       - client/**
       - fs-shared/**
+      - .github/workflows/lighthouse.yaml
+      - .github/lighthouse/**
 jobs:
   run-lighthouse:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.5.0
@@ -20,24 +22,36 @@ jobs:
         working-directory: client
       - id: lighthouse-step
         name: Run Lighthouse against built client
-        uses: treosh/lighthouse-ci-action@v9
+        uses: treosh/lighthouse-ci-action@v12
         with:
           configPath: '.github/lighthouse/lighthouserc.json'
           runs: 2
           uploadArtifacts: true
       - name: Print lighthouse score summary
+        env:
+          LIGHTHOUSE_RESULTS: ${{ steps.lighthouse-step.outputs.resultsPath }}
         run: |
-          echo "# Lighthouse score summary" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY # this is a blank line
-          echo "| Metric | Scores |" >> $GITHUB_STEP_SUMMARY
-          echo "| ------ | ------ |" >> $GITHUB_STEP_SUMMARY
-          echo "${{ format('| Performance | {0} |', join(fromJSON(steps.lighthouse-step.outputs.manifest).*.summary.performance), ', ') }}" >> $GITHUB_STEP_SUMMARY
-          echo "${{ format('| Accessibility | {0} |', join(fromJSON(steps.lighthouse-step.outputs.manifest).*.summary.accessibility), ', ') }}" >> $GITHUB_STEP_SUMMARY
-          echo "${{ format('| Best Practices | {0} |', join(fromJSON(steps.lighthouse-step.outputs.manifest).*.summary.best-practices), ', ') }}" >> $GITHUB_STEP_SUMMARY
-          echo "${{ format('| SEO | {0} |', join(fromJSON(steps.lighthouse-step.outputs.manifest).*.summary.seo), ', ') }}" >> $GITHUB_STEP_SUMMARY
-          echo "${{ format('| PWA | {0} |', join(fromJSON(steps.lighthouse-step.outputs.manifest).*.summary.pwa), ', ') }}" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY # this is a blank line
-          echo "~~~json" >> $GITHUB_STEP_SUMMARY
-          echo '${{toJSON(fromJSON(steps.lighthouse-step.outputs.manifest).*.summary)}}' >> $GITHUB_STEP_SUMMARY
-          echo "~~~" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY # this is a blank line
+          bun -e '
+            const fs = require("fs");
+            const path = require("path");
+            const resultsPath = process.env.LIGHTHOUSE_RESULTS || ".lighthouseci";
+            const manifest = JSON.parse(fs.readFileSync(path.join(resultsPath, "manifest.json"), "utf8"));
+            const scores = (key) => manifest.map((run) => run.summary[key]).join(", ");
+            const lines = [
+              "# Lighthouse score summary",
+              "",
+              "| Metric | Scores |",
+              "| ------ | ------ |",
+              `| Performance | ${scores("performance")} |`,
+              `| Accessibility | ${scores("accessibility")} |`,
+              `| Best Practices | ${scores("best-practices")} |`,
+              `| SEO | ${scores("seo")} |`,
+              `| PWA | ${scores("pwa")} |`,
+              "",
+              "~~~json",
+              JSON.stringify(manifest.map((run) => run.summary)),
+              "~~~",
+              "",
+            ];
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n"));
+          '

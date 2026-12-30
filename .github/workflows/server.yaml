@@ -8,25 +8,28 @@ on: # rebuild any PRs and any branch changes
       - 'repl/**'
       - 'server/**'
       - 'worker/**'
+      - '.github/workflows/server.yaml'
 # spin up the server and request a health status endpoint, to ensure that all fastify plugins could register.
 # For example regex schema mistakes are only caught when the plugin registers, not in typescript compile.
 jobs:
   server-component:
     runs-on: ubuntu-latest
-    container: oven/bun:1.5.0
     services:
       loki:
-        #        todo: ideally, there would be some way of outputting all logs to the github action summary
+        # grafana/loki:latest no longer ships wget; the image health command is `loki -health`.
         image: grafana/loki:latest
-        # Set health checks to wait until loki has started
+        ports:
+          - 3100:3100
         options: >-
-          --health-cmd "wget --no-verbose --tries=1 --spider http://localhost:3100/ready || exit 1"
-          --health-interval 10s
+          --health-cmd "/usr/bin/loki -health"
+          --health-interval 5s
           --health-timeout 5s
-          --health-retries 5
+          --health-retries 12
+          --health-start-period 20s
       redis:
         image: redis/redis-stack-server:latest
-        # Set health checks to wait until redis has started
+        ports:
+          - 6379:6379
         options: >-
           --health-cmd "redis-cli ping"
           --health-interval 10s
@@ -34,7 +37,7 @@ jobs:
           --health-retries 5
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.5.0
@@ -54,28 +57,46 @@ jobs:
         working-directory: repl
 
       - name: Startup fastify server
-        run: bun index.ts
         working-directory: server
         env:
-          REDIS_URL: redis://redis:6379
+          REDIS_URL: redis://localhost:6379
           PORT: 3000
-          LOKI_URL: 'http://loki:3100'
+          LOKI_URL: 'http://localhost:3100'
           SESSION_SECRET: 'test-session-secret-with-length-greater-than-32-chars'
           XERO_REDIRECT_URL: 'http://localhost:3000/api/sign-in/xero/callback'
           XERO_CLIENT_ID: 'test-client-id-xxxxxxxxxxxxxxxxx'
           XERO_CLIENT_SECRET: 'test-client-secret-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
           SITE_ADDRESS: 'http://localhost:3000'
-          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY || 'sk_test_ci_placeholder' }}
           STRIPE_PUBLIC_KEY: 'pk_test_xxxx'
           STRIPE_WEBHOOK1_SECRET: 'whsec_xxxx'
           AUTH0_CLIENT_ID: 'test-client-id'
           AUTH0_CLIENT_SECRET: 'test-client-secret'
           AUTH0_URL: 'https://dev-filingdeadlines.eu.auth0.com'
+        run: |
+          bun index.ts &
+          pid=$!
+          for i in $(seq 1 40); do
+            if curl -fsS "http://127.0.0.1:${PORT}/api/health/serverAlive" >/dev/null; then
+              echo "Fastify registered plugins and responded on /api/health/serverAlive"
+              wait "$pid"
+              exit $?
+            fi
+            if ! kill -0 "$pid" 2>/dev/null; then
+              echo "Server exited before becoming ready"
+              wait "$pid" || true
+              exit 1
+            fi
+            sleep 0.25
+          done
+          echo "Server did not become ready"
+          kill "$pid" || true
+          exit 1
 
       - name: Startup worker
         run: bun index.ts
         working-directory: worker
         env:
-          REDIS_URL: redis://redis:6379
-          CH_STREAM_KEY: ${{ secrets.CH_STREAM_KEY }}
-          LOKI_URL: 'http://loki:3100'
+          REDIS_URL: redis://localhost:6379
+          CH_STREAM_KEY: ${{ secrets.CH_STREAM_KEY || 'ci-placeholder-stream-key' }}
+          LOKI_URL: 'http://localhost:3100'

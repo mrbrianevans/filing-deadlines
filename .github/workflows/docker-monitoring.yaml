@@ -7,6 +7,7 @@ on:
       - 'master'
     paths:
       - 'monitoring/**'
+      - '.github/workflows/docker-monitoring.yaml'
 
 jobs:
   docker:
@@ -23,7 +24,7 @@ jobs:
         uses: docker/setup-buildx-action@v2
 
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: Build and push metrics
         id: docker-build-metrics
         uses: docker/build-push-action@v3
@@ -47,17 +48,23 @@ jobs:
           context: monitoring/loki
 
       - name: 'Print summaries'
+        env:
+          METRICS_IMAGE_ID: ${{ steps.docker-build-metrics.outputs.imageid }}
+          METRICS_DIGEST: ${{ steps.docker-build-metrics.outputs.digest }}
+          GRAFANA_IMAGE_ID: ${{ steps.docker-build-grafana.outputs.imageid }}
+          GRAFANA_DIGEST: ${{ steps.docker-build-grafana.outputs.digest }}
+          LOKI_IMAGE_ID: ${{ steps.docker-build-loki.outputs.imageid }}
+          LOKI_DIGEST: ${{ steps.docker-build-loki.outputs.digest }}
         run: |
-          echo "# Docker build and push summaries" >> $GITHUB_STEP_SUMMARY
-          echo "## Metrics" >> $GITHUB_STEP_SUMMARY
-          echo "Image ID: ${{ steps.docker-build-metrics.outputs.imageid }}"  >> $GITHUB_STEP_SUMMARY
-          echo "Digest: ${{ steps.docker-build-metrics.outputs.digest }}"  >> $GITHUB_STEP_SUMMARY
-          echo "Metadata: ${{ toJSON(fromJSON(steps.docker-build-metrics.outputs.metadata)) }}"  >> $GITHUB_STEP_SUMMARY
-          echo "## Grafana" >> $GITHUB_STEP_SUMMARY
-          echo "Image ID: ${{ steps.docker-build-grafana.outputs.imageid }}"  >> $GITHUB_STEP_SUMMARY
-          echo "Digest: ${{ steps.docker-build-grafana.outputs.digest }}"  >> $GITHUB_STEP_SUMMARY
-          echo "Metadata: ${{ toJSON(fromJSON(steps.docker-build-grafana.outputs.metadata)) }}"  >> $GITHUB_STEP_SUMMARY
-          echo "## Loki" >> $GITHUB_STEP_SUMMARY
-          echo "Image ID: ${{ steps.docker-build-loki.outputs.imageid }}"  >> $GITHUB_STEP_SUMMARY
-          echo "Digest: ${{ steps.docker-build-loki.outputs.digest }}"  >> $GITHUB_STEP_SUMMARY
-          echo "Metadata: ${{ toJSON(fromJSON(steps.docker-build-loki.outputs.metadata)) }}"  >> $GITHUB_STEP_SUMMARY
+          {
+            echo "# Docker build and push summaries"
+            echo "## Metrics"
+            echo "Image ID: ${METRICS_IMAGE_ID}"
+            echo "Digest: ${METRICS_DIGEST}"
+            echo "## Grafana"
+            echo "Image ID: ${GRAFANA_IMAGE_ID}"
+            echo "Digest: ${GRAFANA_DIGEST}"
+            echo "## Loki"
+            echo "Image ID: ${LOKI_IMAGE_ID}"
+            echo "Digest: ${LOKI_DIGEST}"
+          } >> "$GITHUB_STEP_SUMMARY"
