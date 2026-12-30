@@ -55,8 +55,8 @@ export async function listenToStream(
   logger.info(
     { statusCode: response.statusCode, message: response.statusMessage, headers: response.headers },
     'Response received on stream %d %s',
-    response.statusCode,
-    response.statusMessage,
+    response.statusCode ?? 0,
+    response.statusMessage ?? '',
   )
   if (response.statusCode === 200) {
     const destroyResponse = () => response.destroy()

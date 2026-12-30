@@ -4,14 +4,15 @@ import { getEnv } from './utils.js'
 
 export const pinoLokiOptions = (component: string, batching = true): Parameters<typeof PinoLoki>[0] => ({
   host: getEnv('LOKI_URL'),
-  interval: batching ? 2 : undefined, // send batch of logs every X seconds
   labels: { component },
   replaceTimestamp: false,
   silenceErrors: false,
   timeout: 5000,
-  batching,
+  // pino-loki 3 sends a `meta` property as Loki structured metadata by default
+  structuredMetaKey: false,
+  batching: batching ? { interval: 2 } : false, // send batch of logs every X seconds
 })
-const getTransport = (component: string, batching = true) =>
+const getTransport = (component: string, batching = true): pino.DestinationStream =>
   pino.transport({
     targets: [
       { target: 'pino-loki', options: pinoLokiOptions(component, batching), level: 'trace' },

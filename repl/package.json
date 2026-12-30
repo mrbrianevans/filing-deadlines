@@ -11,9 +11,9 @@
     "start": "bun index.ts"
   },
   "dependencies": {
-    "bullmq": "^3.12.0"
+    "bullmq": "^3.16.2"
   },
   "devDependencies": {
-    "@types/node": "^22.7.4"
+    "@types/node": "^22.20.8"
   }
 }

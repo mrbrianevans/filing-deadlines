@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { TableColumns } from 'svelte-table/src/types.js'
+  import type { TableColumns } from 'svelte-table'
   import type { DashboardData, DashboardDataItem } from '../../../../fs-shared/DashboardData.js'
   import { getDaysLeftDuration, getDaysLeft } from '../../../../fs-shared/dates.js'
   import CompanyName from './CompanyName.svelte'

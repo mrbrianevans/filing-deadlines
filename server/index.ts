@@ -2,7 +2,7 @@ import Fastify from 'fastify'
 import { getEnv } from '../backend-shared/utils.js'
 import { getRedisClient } from '../backend-shared/getRedisClient.js'
 import { serverLogTransport } from '../backend-shared/loggers.js'
-import RedisStore from 'connect-redis'
+import { AtomicRedisStore } from './auth/AtomicRedisStore.js'
 const port = parseInt(process.env.PORT ?? '4004')
 
 const fastify = Fastify({ logger: { stream: serverLogTransport, level: 'trace' }, trustProxy: true })
@@ -18,9 +18,9 @@ const fastify = Fastify({ logger: { stream: serverLogTransport, level: 'trace' }
     },
     saveUninitialized: false,
     // set store to Redis so that sessions are persisted after server restarts
-    store: new RedisStore({
+    store: new AtomicRedisStore({
       client: getRedisClient(),
-    }) as any,
+    }),
   })
   const redisUrl = new URL(getEnv('REDIS_URL'))
   await fastify.register(import('@fastify/redis'), {

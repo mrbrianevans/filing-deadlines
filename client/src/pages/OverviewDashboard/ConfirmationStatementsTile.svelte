@@ -3,7 +3,7 @@
   import { getDaysLeftDuration, getDaysLeft } from '../../../../fs-shared/dates.js'
   import { Loader, Text, Title } from '@svelteuidev/core'
   import { onMount } from 'svelte'
-  import type { TableColumns } from 'svelte-table/src/types.js'
+  import type { TableColumns } from 'svelte-table'
   import CompanyName from '../../components/dashboard/CompanyName.svelte'
   import type { ConfirmationStatementItem } from '../../../../fs-shared/ConfirmationStatements.js'
   import AnchoredLink from '../../components/AnchoredLink.svelte'

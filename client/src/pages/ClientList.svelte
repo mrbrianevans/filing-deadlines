@@ -19,7 +19,7 @@
     Title,
     Tooltip,
   } from '@svelteuidev/core'
-  import type { TableColumns } from 'svelte-table/src/types.js'
+  import type { TableColumns } from 'svelte-table'
   import type { ClientListItem } from '../../../fs-shared/ClientList.js'
   import { clientList, importClientListCsv } from '../lib/stores/clientList.js'
   import FileUpload from 'sveltefileuploadcomponent'

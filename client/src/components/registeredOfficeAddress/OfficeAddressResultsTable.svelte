@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Loader } from '@svelteuidev/core'
   import type { RegisteredAddressResults, RegisteredAddressResult } from '../../../../fs-shared/OfficeAddress.js'
-  import type { TableColumns } from 'svelte-table/src/types.js'
+  import type { TableColumns } from 'svelte-table'
   import CompanyNumber from '../dashboard/CompanyNumber.svelte'
   import CompanyName from '../dashboard/CompanyName.svelte'
   import CompanyStatus from '../dashboard/CompanyStatus.svelte'
