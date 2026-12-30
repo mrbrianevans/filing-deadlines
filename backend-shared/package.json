@@ -12,8 +12,8 @@
     "bullmq": "^1.91.1",
     "ioredis": "^5.11.1",
     "jwt-decode": "^4.0.0",
-    "pino": "^8.21.0",
-    "pino-loki": "^2.6.0",
+    "pino": "^10.4.0",
+    "pino-loki": "^3.0.0",
     "string-template": "^1.0.0",
     "web-push": "^3.6.7"
   },
