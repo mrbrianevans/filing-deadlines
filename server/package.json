@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.6",
-    "@fastify/multipart": "^9.4.0",
+    "@fastify/multipart": "^10.1.10",
     "@fastify/oauth2": "^8.3.3",
     "@fastify/redis": "^7.2.0",
     "@fastify/session": "^11.2.2",
