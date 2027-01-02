@@ -80,7 +80,7 @@ services:
     'environment':
       LOKI_URL: 'http://loki:3100'
       METRICS_URL: 'http://metrics:9090'
-      GOMEMLIMIT: '80MiB'
+      GOMEMLIMIT: '280MiB'
   repl:
     image: registry.digitalocean.com/fdcr/filing-deadlines/backend:latest
     command: tail -f /dev/null
