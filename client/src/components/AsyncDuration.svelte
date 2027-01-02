@@ -4,11 +4,7 @@
 </script>
 
 <span>
-  {#await import('@js-temporal/polyfill')}
-    {duration ?? defaultValue}
-  {:then { Temporal }}
-    {Temporal.Duration.from(duration).total({ unit: 'days', relativeTo: Temporal.Now.plainDateISO() })} days
-  {:catch e}
-    {duration ?? defaultValue}
-  {/await}
+  {duration
+    ? `${Temporal.Duration.from(duration).total({ unit: 'days', relativeTo: Temporal.Now.plainDateISO() })} days`
+    : defaultValue}
 </span>

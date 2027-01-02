@@ -24,7 +24,6 @@
     "vite": "^4.5.14"
   },
   "dependencies": {
-    "@js-temporal/polyfill": "^0.5.1",
     "@stripe/stripe-js": "^1.54.2",
     "@svelte-drama/suspense": "^0.3.10",
     "@svelte-drama/swr": "^0.2.8",

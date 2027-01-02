@@ -7,13 +7,7 @@
 </script>
 
 <span>
-  {#await import('@js-temporal/polyfill').then((m) => m.Temporal)}
-    {date ? new Date(date).toLocaleDateString() : defaultValue}
-  {:then Temporal}
-    {date ? Temporal.PlainDate.from(date).toLocaleString() : defaultValue}
-  {:catch e}
-    {date ?? defaultValue}
-  {/await}
+  {date ? Temporal.PlainDate.from(date).toLocaleString() : defaultValue}
 </span>
 
 <style>

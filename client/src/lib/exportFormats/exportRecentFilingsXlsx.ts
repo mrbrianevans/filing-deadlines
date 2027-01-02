@@ -8,7 +8,6 @@ import { sentenceCase } from 'change-case'
  */
 export async function exportRecentFilingsXlsx(recentFilings: RecentFilings, splitByGroup = false) {
   const { utils, writeFileXLSX } = await import('xlsx/xlsx.mjs')
-  const Temporal = await import('@js-temporal/polyfill').then((m) => m.Temporal)
 
   const formatFilingItemRow = (f: RecentFilingsItem) => ({
     'Company number': f.companyNumber,
