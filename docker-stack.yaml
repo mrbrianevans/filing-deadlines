@@ -59,12 +59,15 @@ services:
       driver: local
     'environment':
       'CADDY_METRICS_URL': 'http://caddy:2022'
+      GOMEMLIMIT: '35MiB'
     'volumes':
       - 'prom_data:/prometheus'
   'loki':
     image: registry.digitalocean.com/fdcr/filing-deadlines/loki:latest
     logging:
       driver: local
+    'environment':
+      GOMEMLIMIT: '100MiB'
     'volumes':
       - 'loki_data:/loki'
   'grafana':
@@ -77,6 +80,7 @@ services:
     'environment':
       LOKI_URL: 'http://loki:3100'
       METRICS_URL: 'http://metrics:9090'
+      GOMEMLIMIT: '80MiB'
   repl:
     image: registry.digitalocean.com/fdcr/filing-deadlines/backend:latest
     command: tail -f /dev/null
