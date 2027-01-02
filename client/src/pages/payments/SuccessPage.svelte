@@ -8,17 +8,23 @@
 
   const location = useLocation()
   let status
+  let checkoutSessionRequested = false
   onMount(() => {
     // updates user session to have new plan
     fetch('/api/user/org/member/refreshOrgPlan').then(() => user.refresh())
+  })
+  // User is often still loading when Stripe redirects back, so wait until the owner is known.
+  $: {
     const checkoutSessionId = new URLSearchParams($location.search).get('checkoutSessionId')
-    if (checkoutSessionId && $user?.owner)
+    if (!checkoutSessionRequested && checkoutSessionId && $user?.owner) {
+      checkoutSessionRequested = true
       fetcher('/api/user/org/member/owner/payments/checkout-session?checkoutSessionId=' + checkoutSessionId).then(
         (res) => {
           status = res.status
         },
       )
-  })
+    }
+  }
 </script>
 
 <Container>
