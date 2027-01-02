@@ -1,8 +1,15 @@
-FROM grafana/grafana:13.4.1
+FROM grafana/grafana:13.4.1-slim
 
+# Slim images ship without the bundled datasource plugins.
+# Keep installed plugins outside /var/lib/grafana so the grafana_data volume cannot hide them.
+ENV GF_PATHS_PLUGINS=/var/lib/grafana-plugins
 
-# Install plugins here or in your own config file
-#ENV GF_INSTALL_PLUGINS="plugin1,plugin2"
+USER root
+RUN mkdir -p "$GF_PATHS_PLUGINS" && chown -R grafana:root "$GF_PATHS_PLUGINS"
+
+USER grafana
+RUN grafana cli --pluginsDir "$GF_PATHS_PLUGINS" plugins install loki \
+ && grafana cli --pluginsDir "$GF_PATHS_PLUGINS" plugins install prometheus
 
 # Add provisioning
 ADD provisioning /etc/grafana/provisioning

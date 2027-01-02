@@ -67,7 +67,7 @@ services:
       driver: local
     'environment':
       'CADDY_METRICS_URL': 'http://caddy:2022'
-      GOMEMLIMIT: '35MiB'
+      GOMEMLIMIT: '60MiB'
     'volumes':
       - 'prom_data:/prometheus'
   'loki':
@@ -90,7 +90,7 @@ services:
     'environment':
       LOKI_URL: 'http://loki:3100'
       METRICS_URL: 'http://metrics:9090'
-      GOMEMLIMIT: '80MiB'
+      GOMEMLIMIT: '280MiB'
   repl:
     build:
       dockerfile: Backend.Dockerfile
