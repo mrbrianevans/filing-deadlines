@@ -7,7 +7,6 @@ import { company_status, company_type } from '../../assets/constants.json'
  */
 export async function exportRegisteredOfficeAddressXlsx(data: RegisteredAddressResults) {
   const { utils, writeFileXLSX } = await import('xlsx/xlsx.mjs')
-  const Temporal = await import('@js-temporal/polyfill').then((m) => m.Temporal)
 
   const formatAddress = (r) =>
     [

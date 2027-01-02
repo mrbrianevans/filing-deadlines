@@ -25,7 +25,6 @@ export async function exportRecentFilingsPdf(
   {
     // generates a pdf with a new page for each group of recent filings (eg filing type) and a table for the filings.
     const { jsPDF } = await import('jspdf')
-    const Temporal = await import('@js-temporal/polyfill').then((m) => m.Temporal)
     const doc = new jsPDF({ orientation: 'landscape' })
     doc.setDocumentProperties({ author: 'Filing deadlines' })
     // doc.addFileToVFS("Inter-Regular.ttf", Inter);

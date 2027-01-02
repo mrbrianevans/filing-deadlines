@@ -51,7 +51,6 @@
     processing = true
     showPlanLimit = false
     try {
-      const Temporal = await import('@js-temporal/polyfill').then((m) => m.Temporal)
       if (Temporal.Duration.from(timespan).total({ unit: 'days', relativeTo: Temporal.Now.plainDateISO() }) > max) {
         showPlanLimit = true
         timespan = Temporal.Duration.from({ days: max }).toString()
@@ -165,18 +164,13 @@
     !recentFilings.completeData ||
     error ||
     processing
-  let displayTimespans = Object.keys(timespans)
-  $: import('@js-temporal/polyfill')
-    .then((m) => m.Temporal)
-    .then((Temporal) => {
-      displayTimespans = Object.entries(timespans)
-        .filter(
-          ([human, machine]) =>
-            Temporal.Duration.from(machine).total({ unit: 'days', relativeTo: Temporal.Now.plainDateISO() }) <=
-            $features.recentFilingsMaxPeriodDays,
-        )
-        .map((e) => e[0])
-    })
+  $: displayTimespans = Object.entries(timespans)
+    .filter(
+      ([human, machine]) =>
+        Temporal.Duration.from(machine).total({ unit: 'days', relativeTo: Temporal.Now.plainDateISO() }) <=
+        $features.recentFilingsMaxPeriodDays,
+    )
+    .map((e) => e[0])
 </script>
 
 <Container size="xl">
