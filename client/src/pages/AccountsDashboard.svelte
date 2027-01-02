@@ -9,7 +9,6 @@
   import DesktopDisplayTable from '../components/dashboard/DesktopDisplayTable.svelte'
   import rowHighlights from '../components/dashboard/rowHighlights.css'
   import AnchoredLink from '../components/AnchoredLink.svelte'
-  import AsyncDuration from '../components/AsyncDuration.svelte'
   import { features } from '../lib/stores/features.js'
   import { clientList } from '../lib/stores/clientList.js'
 
