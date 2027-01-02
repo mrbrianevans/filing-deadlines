@@ -59,7 +59,7 @@ services:
       driver: local
     'environment':
       'CADDY_METRICS_URL': 'http://caddy:2022'
-      GOMEMLIMIT: '35MiB'
+      GOMEMLIMIT: '60MiB'
     'volumes':
       - 'prom_data:/prometheus'
   'loki':

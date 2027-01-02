@@ -30,6 +30,7 @@
 
 {$GRAFANA_ADDRESS} {
 
+    encode gzip
     reverse_proxy grafana:3000
 
 }
