@@ -12,7 +12,7 @@
     // updates user session to have new plan
     fetch('/api/user/org/member/refreshOrgPlan').then(() => user.refresh())
     const checkoutSessionId = new URLSearchParams($location.search).get('checkoutSessionId')
-    if (checkoutSessionId)
+    if (checkoutSessionId && $user.owner)
       fetcher('/api/user/org/member/owner/payments/checkout-session?checkoutSessionId=' + checkoutSessionId).then(
         (res) => {
           status = res.status

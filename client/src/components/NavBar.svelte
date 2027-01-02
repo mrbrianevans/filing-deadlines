@@ -8,12 +8,10 @@
   import AnchoredLink from './AnchoredLink.svelte'
   import SignInButton from './signin/SignInButton.svelte'
   import { orgSubscription } from '../lib/stores/org.js'
-  import { onMount } from 'svelte'
 
   const { Item: MenuItem, Label: MenuLabel } = Menu
   let userProcessing = user.processing
 
-  onMount(() => orgSubscription.refresh())
   const dashboardsMenu = [
     { label: 'Overview dashboard', href: '/secure/dashboard' },
     { label: 'Accounts deadlines', href: '/secure/accounts-dashboard' },

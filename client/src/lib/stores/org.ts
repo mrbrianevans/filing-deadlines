@@ -8,8 +8,10 @@ Stores relating to organisation and access.
 
  */
 
+import { derived } from 'svelte/store'
 import { swr } from '@svelte-drama/swr'
 import { readableSwrOptions } from '../swr.js'
+import { user } from './user.js'
 import type { OrgMemberStatus } from '../../../../fs-shared/OrgMemberStatus.js'
 
 function createOrgMembersStore() {
@@ -29,13 +31,13 @@ export const orgMembers = createOrgMembersStore()
 
 function createOrgSubscriptionStore() {
   const key = '/api/user/org/member/owner/subscription'
-  const {
-    data: { subscribe },
-    error,
-    refresh,
-    update,
-    processing,
-  } = swr(key, readableSwrOptions)
+  const { data, refresh, processing } = swr(key, readableSwrOptions)
+
+  // Subscribing to the swr store calls the endpoint, which rejects anyone who isn't an owner, so only subscribe for them.
+  const { subscribe } = derived<typeof user, any>(user, (u, set) => {
+    if (u?.owner && u.orgPlan) return data.subscribe(set)
+    set(undefined)
+  })
 
   return { subscribe, processing, refresh }
 }

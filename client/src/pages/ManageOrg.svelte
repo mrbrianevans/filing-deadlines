@@ -10,10 +10,13 @@
   import { orgSubscription } from '../lib/stores/org.js'
   import Stat from '../components/Stat.svelte'
   import { sentenceCase } from 'change-case'
+  import { onMount } from 'svelte'
 
   const formatSentenceCase = (d: string) => sentenceCase(d)
   let redirecting = false
-  $: if ($user?.orgPlan && $user?.owner) orgSubscription.refresh()
+  onMount(() => {
+    if ($user.orgPlan && $user.owner) orgSubscription.refresh()
+  })
   const { processing: subscriptionLoading } = orgSubscription
 </script>
 
